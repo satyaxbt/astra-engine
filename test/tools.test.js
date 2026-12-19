@@ -1,3 +1,4 @@
+import { buildSync } from 'esbuild'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { pool, circlesTouch, overlaps, createGame } from '../src/index.js'
@@ -57,6 +58,13 @@ test('each generator makes an independent project and refuses overwrites', () =>
       assert.equal(run().status, 0)
       const file = join(dir, 'game.js')
       const source = readFileSync(file, 'utf8')
+      const bundle = buildSync({
+        entryPoints: [file],
+        bundle: true,
+        write: false,
+        nodePaths: [join(process.cwd(), 'node_modules')],
+      })
+      assert.ok(bundle.outputFiles[0].contents.length > 0)
       assert.ok(source.includes(JSON.stringify(type)))
       assert.notEqual(run().status, 0)
       assert.equal(readFileSync(file, 'utf8'), source)

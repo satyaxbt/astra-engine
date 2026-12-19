@@ -40,7 +40,9 @@ write('shared.js', read('examples/shared.js').replaceAll('../src/', './src/'))
 const id = JSON.stringify(path.basename(target))
 write(
   'game.js',
-  read('examples/' + template + '.js').replace(/id:\s*'[^']+'/, () => 'id: ' + id),
+  read('examples/' + template + '.js')
+    .replaceAll('../src/', './src/')
+    .replace(/id:\s*'[^']+'/, () => 'id: ' + id),
 )
 write(
   'package.json',
