@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASTRA</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at top,#1a203e,#090c19 75%);color:#f4f5ff;font:16px system-ui;margin:0;min-height:100dvh;display:grid;place-items:center}
+main{width:min(92vw,940px);padding:16px 0}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+small{color:#86e5d5;letter-spacing:.19em;font:700 12px monospace}h1{margin:.2em 0 .4em;font-size:clamp(26px,5vw,46px);letter-spacing:-.045em}
+section{position:relative}canvas{display:block;width:100%;height:clamp(160px, min(62dvh,100dvh - 235px),580px);background:radial-gradient(ellipse at 50% 100%,#553771,#161f46 60%,#0f142c);border-radius:16px;outline-offset:3px}
+canvas:focus{outline:none}canvas:focus-visible{outline:2px solid #83e6d3}output{font-variant-numeric:tabular-nums;text-align:right;color:#ffda94}
+#veil:not([hidden]){position:absolute;inset:0;display:grid;place-items:center;font-size:2rem;font-weight:700;background:#090c19bf;border-radius:16px}
+p{color:#b9cadf;line-height:1.5}button{font:inherit;background:#22354d;color:white;border:0;padding:.6em 1em;min-height:44px;border-radius:9px;cursor:pointer}button:hover{background:#314960}
+footer{padding:.6em 0}footer div{display:flex;gap:8px}@media(max-width:600px){footer{display:block}p{font-size:14px}output{font-size:14px}}
+@media(max-height:480px){main{padding:5px 0}small,footer p{display:none}h1{font-size:22px;margin:0}canvas{height:calc(100dvh - 100px)}footer{padding:4px 0}}
+</style>
+<main><small>✦ ASTRA ENGINE</small><header><h1></h1><output aria-live="polite"></output></header>
+<section><canvas aria-label="Game" tabindex="0"></canvas><div id="veil" hidden>Paused</div></section>
+<footer><p></p><div><button id="pause">Pause</button><button id="reset">Restart</button></div></footer></main>
+<script>/*ASTRA*/</script></html>

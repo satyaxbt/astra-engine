@@ -1,0 +1,26 @@
+{
+  "name": "astra-game-core",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./browser": "./src/browser.js"
+  },
+  "scripts": {
+    "test": "node --test test/core.test.js test/tools.test.js",
+    "build": "node build.js",
+    "new": "node new.js",
+    "smoke": "node test/browser.js",
+    "dev": "node dev.js",
+    "check": "npm test && npm run build && npm run smoke"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.66.0",
+    "three": "0.187.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

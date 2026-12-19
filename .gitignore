@@ -1,0 +1,9 @@
+node_modules/
+dist/
+test/*.png
+*.log
+.env*
+.DS_Store
+*.zip
+/.idea/
+/.vscode/
